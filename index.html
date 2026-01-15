@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lean 12 Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>12-Week Lean Program</h1>
+  <p id="summary"></p>
+  <a href="workout.html">Log Today’s Workout</a><br><br>
+  <a href="progress.html">View Progress</a>
+  <script>
+    const data = JSON.parse(localStorage.getItem("logs")) || {};
+    document.getElementById("summary").innerText =
+      `Workouts completed: ${Object.keys(data).length}`;
+  </script>
+</body>
+</html>

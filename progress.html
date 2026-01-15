@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Progress</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Progress Log</h2>
+  <input id="bw" type="number" placeholder="Bodyweight (lbs)">
+  <input id="notes" placeholder="Notes">
+  <button onclick="saveProgress()">Save</button>
+  <ul id="list"></ul>
+  <script>
+    const progress = JSON.parse(localStorage.getItem("progress")) || [];
+    function saveProgress() {
+      progress.push({
+        date: new Date().toLocaleDateString(),
+        bw: bw.value,
+        notes: notes.value
+      });
+      localStorage.setItem("progress", JSON.stringify(progress));
+      render();
+    }
+    function render() {
+      list.innerHTML = "";
+      progress.forEach(p => {
+        list.innerHTML += `<li>${p.date}: ${p.bw} lbs – ${p.notes}</li>`;
+      });
+    }
+    render();
+  </script>
+</body>
+</html>

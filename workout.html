@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Workout Log</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Log Workout</h2>
+  <select id="day">
+    <option>Day 1 – Lower Chest & Triceps</option>
+    <option>Day 2 – Back & Biceps</option>
+    <option>Day 3 – Legs & Core</option>
+    <option>Day 4 – Arms</option>
+    <option>Day 5 – Shoulders & Chest</option>
+  </select>
+  <input id="exercise" placeholder="Exercise">
+  <input id="sets" type="number" placeholder="Sets">
+  <input id="reps" type="number" placeholder="Reps">
+  <input id="weight" type="number" placeholder="Weight (lbs)">
+  <button onclick="save()">Save</button>
+  <p id="status"></p>
+  <script>
+    function save() {
+      const logs = JSON.parse(localStorage.getItem("logs")) || {};
+      logs[Date.now()] = {
+        day: day.value,
+        exercise: exercise.value,
+        sets: sets.value,
+        reps: reps.value,
+        weight: weight.value
+      };
+      localStorage.setItem("logs", JSON.stringify(logs));
+      status.innerText = "Saved ✅";
+    }
+  </script>
+</body>
+</html>
